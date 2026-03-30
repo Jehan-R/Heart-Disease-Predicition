@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Heart Disease Predictor</h1>
+            <p>Enter medical data to get an instant prediction</p>
+        </header>
+
+        <div class="card">
+            <form id="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" placeholder="e.g. 45" required min="1" max="120">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Sex</label>
+                        <select id="sex" name="sex" required>
+                            <option value="">Select</option>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cp">Chest Pain Type (1-4)</label>
+                        <select id="cp" name="cp" required>
+                            <option value="">Select Type</option>
+                            <option value="1">Typical Angina</option>
+                            <option value="2">Atypical Angina</option>
+                            <option value="3">Non-anginal Pain</option>
+                            <option value="4">Asymptomatic</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                        <input type="number" id="trestbps" name="trestbps" placeholder="e.g. 120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chol">Serum Cholesterol (mg/dl)</label>
+                        <input type="number" id="chol" name="chol" placeholder="e.g. 200" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+                        <select id="fbs" name="fbs" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="restecg">Resting ECG (0-2)</label>
+                        <select id="restecg" name="restecg" required>
+                            <option value="0">Normal</option>
+                            <option value="1">ST-T wave abnormality</option>
+                            <option value="2">Left ventricular hypertrophy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thalach">Max Heart Rate </label>
+                        <input type="number" id="thalach" name="thalach" placeholder="e.g. 150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exang">Exercise Induced Angina</label>
+                        <select id="exang" name="exang" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="oldpeak">Oldpeak (ST depression)</label>
+                        <input type="number" id="oldpeak" name="oldpeak" step="0.1" placeholder="e.g. 1.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="slope">Slope of Peak Exercise ST segment</label>
+                        <select id="slope" name="slope" required>
+                            <option value="1">Upsloping</option>
+                            <option value="2">Flat</option>
+                            <option value="3">Downsloping</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ca">Major Vessels Colored by Flourosopy (0-3)</label>
+                        <input type="number" id="ca" name="ca" min="0" max="3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thal">Thalassemia (3-7)</label>
+                        <select id="thal" name="thal" required>
+                            <option value="3">Normal</option>
+                            <option value="6">Fixed Defect</option>
+                            <option value="7">Reversable Defect</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">Predict Heart Disease</button>
+                </div>
+            </form>
+
+            <div id="loader" class="loader"></div>
+
+            <div id="result-container">
+                <p id="result-msg" class="result-msg"></p>
+                <p id="confidence-msg" class="confidence-msg"></p>
+            </div>
+        </div>
+
+        <div class="card insights-section">
+            <h2>Dataset Insights</h2>
+            <div class="charts-container">
+                <div class="chart-box">
+                    <h3>Age Distribution</h3>
+                    <canvas id="ageChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Heart Disease Prevalence</h3>
+                    <canvas id="diseaseChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
